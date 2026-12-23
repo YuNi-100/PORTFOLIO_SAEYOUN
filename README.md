@@ -8,7 +8,6 @@
 - index.html: 홈페이지
 - style.css: 디자인
 - app.js: 프로젝트와 버튼 동작
-- assets/resume.pdf: 이력서
 
 ## 확인 방법
 

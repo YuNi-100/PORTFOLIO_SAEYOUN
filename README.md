@@ -1,29 +1,34 @@
-# 정세윤 | SEYUN — 영상 · AI · 웹 포트폴리오
+# SEYUN — 영상 · AI · 웹 포트폴리오
 
-영상 편집·콘텐츠 기획과 AI·데이터·웹 활용 프로젝트를 기록합니다.
+영상 편집·콘텐츠 기획, AI·데이터·웹 활용 프로젝트를 기록하는 공개 포트폴리오입니다.
 
-> 이 저장소의 `website/`는 기존 웹 포트폴리오 소스입니다. 최신 온라인 포트폴리오는 별도로 관리하는 비공개 사이트이며, 개인 이력서와 연락처 등은 이 공개 저장소에 새로 게시하지 않습니다. 최신 포트폴리오 열람은 별도 요청 시 안내합니다.
+`website/`에는 최신 3D 퍼즐 스튜디오 디자인의 GitHub 공개용 버전이 있습니다. 전체 작업물, 분야별 필터, 검색, 상세 보기, YuNi 영상 필터, YouTube 재생을 제공합니다.
 
-## 대표 공개 프로젝트
+- 작업물 41개
+- YouTube 영상 10개 (YuNi 채널 영상 5개 포함)
+- 공개 저장소와 확인된 공개 서비스 링크만 제공
+- 상세 개인정보, 이력서, 비공개 자료와 개인 식별 정보가 포함된 이미지 제외
 
-| 프로젝트 | 결과물 |
-| --- | --- |
-| BTS Data Galaxy (팀) | [GitHub](https://github.com/BTS-Trio/bts-trio) · 웹서비스·인터랙티브 시각화와 화면 기능 연동 |
-| 서울시장 모의 개표·공약 기사 시연 (팀) | [GitHub](https://github.com/BTS-Trio/2026-Mayor-of-Seoul) · 데이터 준비, 기사 근거 연결, 화면·영상 작업 기여 |
-| 서울 아파트 실거래 분석 | [GitHub](https://github.com/YuNi-100/data-visualization) · Python·Colab, 기사 그래프, Power BI |
-| 풋살 매칭 웹 프로젝트 | [GitHub](https://github.com/YuNi-100/futsal_match) |
-| 위고하이 풋살 데이터 분석 챗봇 | [GitHub](https://github.com/YuNi-100/wgh-futsal-qa) |
-| AI Video Studio | [GitHub](https://github.com/YuNi-100/AI-Video-Studio) |
-| 버스정보 웹 프로젝트 | [실행 사이트](https://bus-info-project.vercel.app/) · [GitHub](https://github.com/YuNi-100/bussss) |
+## 실행 방법
 
-[GitHub 프로필과 개인 기여 범위](https://github.com/YuNi-100)
+Python 3이 설치된 환경에서 저장소를 내려받고 `website` 폴더로 이동합니다.
 
-## 기존 웹 소스 확인 방법
+```powershell
+cd website
+python -m http.server 8000
+```
 
-- `website/index.html`: 홈페이지
-- `website/style.css`: 디자인
-- `website/app.js`: 프로젝트와 버튼 동작
+브라우저에서 `http://localhost:8000`에 접속합니다. 외부 링크, 글꼴, 이미지, YouTube 플레이어는 인터넷 연결이 필요합니다. HTML 파일을 직접 열면 로컬 파일의 YouTube 임베드 제한을 피하기 위해 원본 재생 버튼이 표시됩니다. HTTP/HTTPS 환경에서는 임베드 플레이어와 원본 링크를 제공합니다.
 
-`website/index.html`을 브라우저에서 열어 확인할 수 있습니다. 외부 이미지, 글꼴, 영상 링크에는 인터넷 연결이 필요합니다.
+## 주요 공개 프로젝트
 
-정적 사이트로 배포할 경우 호스팅의 기준 폴더를 `website`로 지정합니다. 단, 이는 기존 웹 소스의 배포이며 최신 비공개 포트폴리오와 동일한 버전은 아닙니다.
+- [BTS Data Galaxy](https://github.com/BTS-Trio/bts-trio)
+- [서울시장 모의 개표 프로젝트](https://github.com/BTS-Trio/2026-Mayor-of-Seoul)
+- [PENTAGON · 스팀 게임 데이터 분석](https://github.com/pentagon-mbc-p3-2026/pentagon-project-03)
+- [AI Video Studio](https://github.com/YuNi-100/AI-Video-Studio)
+- [풋살 매칭 플랫폼](https://github.com/YuNi-100/futsal_match)
+- [아파트 실거래 분석](https://github.com/YuNi-100/data-visualization)
+- [풋살 데이터 챗봇](https://github.com/YuNi-100/wgh-futsal-qa)
+- [버스 정보 웹](https://github.com/YuNi-100/bussss)
+
+별도로 관리하는 소유자 전용 포트폴리오의 접근 권한과 배포 상태는 이 저장소와 독립적입니다.

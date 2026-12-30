@@ -1,21 +1,59 @@
-const notion='https://app.notion.com/p/';
-const projects=[
-{id:'futsal',type:'web',title:'We Go High',subtitle:'풋살 매치 웹 프로젝트',tags:['웹 서비스','DB 설계','개인 프로젝트'],graphic:'soccer',art:'<div class="mock"><b>⚽</b><div>WE GO HIGH<small>FUTSAL MATCH PROJECT</small></div></div>',desc:'풋살 매치 프로젝트의 기능·화면·데이터베이스 설계와 구현 과정을 정리했습니다.',detail:'프로젝트 개요, 기능정의서, 화면 설계, DB·ERD, 실행 방법과 테스트 기록을 노션에서 확인할 수 있습니다.',links:[['홈페이지','https://futsal-match-theta.vercel.app/'],['기획,개발 기록',notion+'We-Go-High-19d9f6b6a11382f5aeab81d1cd334106']]},
-{id:'lol',type:'ai',title:'아시안게임 롤 소개 오프닝',tags:['AI 활용','스토리보드','영상 기획'],graphic:'lol',art:'<strong>LEAGUE<br>OF STORIES.</strong><small>ASIAN GAMES · OPENING</small>',desc:'게임과 스포츠를 소개하는 오프닝 영상의 기획과 장면 설계.',detail:'메인 기획서부터 레퍼런스·무드보드, 장면별 상세 기획, 사운드·편집·AI 활용과 회고로 구성한 프로젝트입니다.',links:[['영상 보기','https://www.youtube.com/watch?v=TQF9ugXkigg'],['제작 과정 보기',notion+'3e49f6b6a1138086800ace70344d4f5a']]},
-{id:'bts',type:'ai',title:'BTS × GRAMMY',tags:['AI Visual Story','콘텐츠 기획'],graphic:'bts',art:'<strong>BTS ×<br>GRAMMY.</strong><small>AI VISUAL STORY</small>',desc:'AI를 활용한 비주얼 스토리 기획과 장면별 구성.',detail:'메인 기획, 장면별 상세 기획, 최종 결과물과 회고를 정리한 AI Visual Story 프로젝트입니다.',links:[['영상 보기','https://www.youtube.com/watch?v=kkLh9n92Csg'],['기획서',notion+'BTS-GRAMMY-AI-Visual-Story-3e49f6b6a113807daf9ee12c6bf53ff6']]},
-{id:'opal',type:'ai',title:'FK CUP 뉴스 콘텐츠 자동화',tags:['Opal','워크플로','자동화 실험'],graphic:'news',art:'<strong>NEWS,<br>REIMAGINED.</strong><small>FK CUP · OPAL EXPERIMENT</small>',desc:'뉴스 콘텐츠 생성을 연결하는 Opal 워크플로 실험.',detail:'2026 FK CUP 뉴스 콘텐츠 자동 생성기 실험입니다. 실제 워크플로와 결과는 Opal 링크에서 확인할 수 있습니다.',links:[['Opal 프로젝트','https://opal.google/app/1IbYKtCMtclZPupbpEY9E50qbNp1q2akk']]},
-{id:'bus',type:'web',title:'버스 도착 정보',tags:['공공 API','JavaScript','웹 과제'],graphic:'bus',art:'<strong>BUS, ON TIME.</strong><small>LIVE DATA · OPEN API</small>',desc:'공공데이터 API를 활용해 버스 도착 정보를 조회하는 웹 과제.',detail:'실행 페이지와 GitHub 저장소에서 과제 결과 및 소스를 확인할 수 있습니다.',links:[['웹사이트','https://bus-info-project.vercel.app/'],['GitHub','https://github.com/YuNi-100/project_20260914/tree/main/bus_']]},
-{id:'weather',type:'web',title:'날씨 조회 & SQL 연동',tags:['날씨 API','SQL','Node.js'],graphic:'weather',art:'<strong>☀  WEATHER</strong><small>FORECAST MEETS DATA</small>',desc:'날씨 API 조회와 SQL 데이터 연동을 다룬 웹 과제.',detail:'API 호출과 데이터베이스 연동을 학습한 프로젝트입니다. 실행 결과와 소스를 함께 연결했습니다.',links:[['웹사이트','https://weathersql.vercel.app/'],['GitHub','https://github.com/YuNi-100/project_20260914/tree/main/0929_weather']]},
-{id:'expo',type:'video',title:'부산엑스포 유치기원 영상',tags:['After Effects','Illustrator','2023'],graphic:'expo',art:'<strong>EXPO, EXPLAINED.</strong><small>MOTION GRAPHIC · 01:38</small>',desc:'일상적인 대화에서 출발해 엑스포의 의미를 전달한 모션그래픽.',detail:'엑스포라는 개념을 자연스럽게 이해할 수 있도록 대화 형식으로 기획했습니다. 기존 포트폴리오에 담긴 2023년 작업입니다.',youtube:'N34C3-Y12yY',links:[['YouTube에서 보기','https://youtu.be/N34C3-Y12yY']]},
-{id:'tear',type:'video',title:'BTS — TEAR 타이포그래피',tags:['After Effects','타이포그래피','00:46'],graphic:'bts',art:'<strong>TEAR.</strong><small>KINETIC TYPOGRAPHY</small>',desc:'가사의 감정과 리듬을 글자의 크기·방향·움직임으로 표현.',detail:'BTS TEAR의 가사 해석을 바탕으로 설계한 타이포그래피 작업입니다. After Effects와 Illustrator를 사용했습니다.',youtube:'tjyVoBI23D4',links:[['YouTube에서 보기','https://youtu.be/tjyVoBI23D4']]},
-{id:'mv',type:'video',title:'사랑하게 될 거야 — 팬 MV',tags:['Premiere Pro','After Effects','팬 편집'],image:'https://img.youtube.com/vi/IMEsm5bpJQA/hqdefault.jpg',desc:'서로 다른 드라마의 장면을 하나의 이야기로 재구성한 영상 편집.',detail:'기존 드라마 소스를 활용한 팬 편집 작품입니다. 장면 선정과 컷 편집, 서사 재구성을 중심으로 제작했으며 원본 촬영 작품과 구분해 소개합니다.',youtube:'IMEsm5bpJQA',links:[['YouTube에서 보기','https://youtu.be/IMEsm5bpJQA']]},
-{id:'shorts',type:'video',title:'공연 영상 Shorts 편집',tags:['세로 영상','레이아웃','공연 편집'],image:'https://img.youtube.com/vi/wZJ84NgW-Bo/hqdefault.jpg',desc:'공연 영상에 세로 프레임과 곡 정보를 더한 짧은 편집 작업.',detail:'JAYPARK 몸매, TREASURE 직진 공연 소스를 활용한 세로 영상 작업입니다. 원본 영상 위에 그래픽 프레임과 곡 정보를 배치했습니다.',links:[['몸매 Shorts','https://youtu.be/wZJ84NgW-Bo'],['직진 Shorts','https://youtube.com/shorts/0BuACdde65g']]}
-];
-const grid=document.querySelector('#project-grid');const labels={web:'Web & Data',ai:'AI & Planning',video:'Video & Motion'};
-grid.innerHTML=projects.map(p=>`<article class="project-card" data-type="${p.type}" data-id="${p.id}"><div class="cover">${p.image?`<img src="${p.image}" alt="${p.title} 영상 미리보기" loading="lazy">`:`<div class="graphic ${p.graphic}" aria-hidden="true">${p.art}</div>`}<span class="category">${labels[p.type]}</span></div><div class="card-body"><div class="card-title"><h3>${p.title}</h3></div><p>${p.desc}</p><div class="card-meta"><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="project-links">${p.links.map(([name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${p.title} — ${name} (새 탭)">${name} <span aria-hidden="true">↗</span></a>`).join('')}</div></div></div></article>`).join('');
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});document.querySelectorAll('.project-card').forEach(c=>c.classList.toggle('hidden',b.dataset.filter!=='all'&&b.dataset.filter!==c.dataset.type))});
-const menu=document.querySelector('.menu');menu.onclick=()=>{const open=document.querySelector('nav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기')};document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelector('nav').classList.remove('open');menu.setAttribute('aria-expanded','false')});
-const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash==='#'+e.target.id))})},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('main section[id]').forEach(s=>observer.observe(s));
-
-// About links select the requested project category before moving to the section.
-document.querySelectorAll('[data-project-filter]').forEach(link=>link.addEventListener('click',()=>{const filter=document.querySelector('[data-filter="'+link.dataset.projectFilter+'"]');if(filter)filter.click()}));
+'use strict';
+const projects=window.PORTFOLIO_PROJECTS || [];
+const catLabels={all:'전체',team:'팀 프로젝트',video:'영상 · 모션',ai:'AI · 기획',web:'웹 · 개발',data:'데이터 분석',journal:'기사 · 기획',yuni:'YuNi 영상'};
+const catEnglish={team:'Team Project',video:'Video Content',ai:'AI Project',web:'Web Service',data:'Data Analysis',journal:'Journalism'};
+const qs=(x,root=document)=>root.querySelector(x);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const find=id=>projects.find(p=>p.id===id);const art=p=>p.art||'<strong>'+esc(p.title)+'</strong><small>'+esc(catEnglish[p.type]||'WORK')+'</small>';
+const cover=(p)=>`<div class="card-cover"><div class="card-art ${esc(p.graphic||p.type)}" aria-hidden="true">${art(p)}</div>${p.cover?`<img loading="lazy" src="${esc(p.cover)}" alt="${esc(p.coverNote||p.title+' 미리보기')}" data-fallback="true">`:''}<span class="cover-label">${esc(catEnglish[p.type]||p.type)}</span>${p.coverNote?`<span class="cover-note">${esc(p.coverNote)}</span>`:''}<button type="button" class="cover-open" tabindex="-1" ${p.filter?`data-open-filter="${esc(p.filter)}"`:`data-project="${esc(p.id)}"`} aria-label="${esc(p.title)} 자세히 보기">${p.videos?.length?`<span class="cover-play" aria-hidden="true">▶</span>`:''}</button></div>`;
+const card=(p,featured=false)=>`<article class="project-card" data-id="${esc(p.id)}">${cover(p)}<div class="card-body"><div class="card-title"><h3>${esc(p.title)}</h3><button type="button" class="card-open" ${p.filter?`data-open-filter="${esc(p.filter)}"`:`data-project="${esc(p.id)}"`} aria-label="${esc(p.title)} 자세히 보기">→</button></div>${featured?'':`<span class="work-status">${esc(p.status||'작업 기록')}</span>`}<p>${esc(p.desc)}</p><div class="tags">${(p.tags||[]).slice(0,featured?4:6).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`;
+const mainWgh=find('futsal');const mainAI=find('studio');
+const videoFeature={id:'video-gallery-feature',type:'video',filter:'video',title:'영상 편집 & 콘텐츠 제작',desc:'모션그래픽·타이포그래피·팬 편집·AI 시네마틱 등 영상 제작 결과물과 제작 과정을 함께 기록합니다.',tags:['Premiere Pro','After Effects','기획','편집'],cover:'assets/pentagon-film-frame.png',graphic:'video',art:'<strong>VIDEO<br>STORIES.</strong><small>MOTION · EDITING · AI</small>'};
+qs('#featured-grid').innerHTML=[mainWgh,mainAI,videoFeature].map(x=>card(x,true)).join('');
+const teamIds=['p1','p2','p3'];const teamSub={p1:'서울시장 모의개표 · 방송 제작',p2:'프론트엔드 · 시각화 · RAG 서비스',p3:'데이터 수집·검수 · AI 영상 공동 제작'};
+qs('#team-grid').innerHTML=teamIds.map(id=>{const p=find(id);return `<button type="button" class="team-item" data-project="${id}">${p.cover?`<img src="${esc(p.cover)}" alt="" class="team-thumb" data-fallback="true">`:'<span class="team-thumb no-image">P03</span>'}<span><strong>${esc(p.title)}</strong><small>${esc(teamSub[id])}</small></span><span class="arrow">→</span></button>`}).join('');
+const archive=qs('#archive'),grid=qs('#archive-grid'),search=qs('#search'),count=qs('#result-count'),more=qs('#show-more'),empty=qs('#empty-state'),filters=qs('#filters');
+let selected='all',limit=12;const perPage=12;
+filters.innerHTML=Object.entries(catLabels).map(([key,label])=>`<button type="button" data-filter="${esc(key)}" class="${key==='all'?'active':''}" aria-pressed="${key==='all'}">${esc(label)}${key==='all'?' ('+projects.length+')':key==='yuni'?' ('+projects.filter(p=>p.channel==='YuNi').length+')':''}</button>`).join('');
+function filtered(){const q=search.value.trim().toLocaleLowerCase('ko');return projects.filter(p=>(selected==='all'||(selected==='yuni'?p.channel==='YuNi':p.type===selected))&&(!q||[p.title,p.desc,p.detail,p.status,p.channel,...(p.videos||[]).map(v=>v.title),...p.tags,...(p.links||[]).map(x=>x[0])].join(' ').toLocaleLowerCase('ko').includes(q)));}
+function render(){const list=filtered();grid.innerHTML=list.slice(0,limit).map(p=>card(p)).join('');count.textContent=list.length+'개 / 전체 '+projects.length+'개 작업물';empty.hidden=list.length>0;more.hidden=list.length<=limit;more.textContent='작업물 더 보기 ('+Math.min(limit,list.length)+' / '+list.length+')';document.querySelectorAll('#filters button').forEach(b=>{const flag=b.dataset.filter===selected;b.classList.toggle('active',flag);b.setAttribute('aria-pressed',String(flag));});watchImages(grid);}
+function openArchive(type='all',scroll=true){selected=type;limit=perPage;search.value='';archive.hidden=false;render();if(scroll)archive.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+function closeArchive(){archive.hidden=true;qs('#projects').scrollIntoView({behavior:'smooth'});}
+qs('#open-archive').addEventListener('click',()=>openArchive());qs('#close-archive').addEventListener('click',closeArchive);
+search.addEventListener('input',()=>{limit=perPage;render();});more.addEventListener('click',()=>{limit+=perPage;render();});
+filters.addEventListener('click',e=>{const button=e.target.closest('[data-filter]');if(button){selected=button.dataset.filter;limit=perPage;render();}});
+const dialog=qs('#project-dialog'),dialogBody=qs('#dialog-body'),close=qs('.dialog-close');let lastFocus=null;
+const validVideoId=id=>/^[A-Za-z0-9_-]{11}$/.test(id||'');
+const playerList=(p)=>{
+ const videos=(p.videos||[]).filter(v=>validVideoId(v.id));
+ if(!videos.length)return '';
+ const filePreview=window.location?.protocol==='file:';
+ return `<div class="project-videos ${videos.every(v=>v.portrait)?'videos-portrait':''}">${videos.map(v=>{
+   const title=esc(v.title||p.title),id=esc(v.id);
+   const url=`https://www.youtube.com/${v.format==='shorts'?'shorts/':'watch?v='}${id}`;
+   const caption=(videos.length>1||v.duration||v.title!==p.title)?`<figcaption>${title}${v.duration?' · '+esc(v.duration):''}</figcaption>`:'';
+   const content=filePreview
+     ?`<a class="local-video-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${title} YouTube에서 재생"><img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" data-fallback="true"><span>▶ YouTube에서 재생</span></a>`
+     :`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="${title} YouTube 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+   const fallback=filePreview?'':`<a class="youtube-fallback" href="${url}" target="_blank" rel="noopener noreferrer">YouTube에서 열기</a>`;
+   return `<figure class="project-video ${v.portrait?'portrait':''}">${caption}<div class="video-frame">${content}</div>${fallback}</figure>`;
+ }).join('')}</div>`;
+};
+function showProject(id,trigger){
+ const p=find(id);if(!p)return;
+ lastFocus=trigger||document.activeElement;
+ qs('#dialog-category').textContent=catLabels[p.type]||'작업물';
+ dialogBody.className='dialog-body';
+ const videos=playerList(p), links=p.links||[];
+ const media=videos||(p.cover?`<img class="dialog-cover" src="${esc(p.cover)}" alt="${esc(p.coverNote||p.title+' 미리보기')}" data-fallback="true">`:'');
+ const highlights=p.highlights?.length?`<ul class="detail-highlights">${p.highlights.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+ const detailImages=p.detailImages?.length?`<div class="detail-gallery">${p.detailImages.map(m=>`<figure><img src="${esc(m.src)}" alt="${esc(m.caption)}" loading="lazy" data-fallback="true"><figcaption>${esc(m.caption)}</figcaption></figure>`).join('')}</div>`:'';
+ dialogBody.innerHTML=`<h2>${esc(p.title)}</h2><div class="status">${esc(p.status||'작업 기록')}</div>${media}<p>${esc(p.desc)}</p><div class="tags">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="dialog-label"><strong>작업 내용 · 기여 범위</strong></p><p>${esc(p.detail||'')}</p>${highlights}${detailImages}${links.length?`<div class="dialog-label"><strong>관련 결과물</strong></div><div class="dialog-links">${links.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`).join('')}</div>`:''}`;
+ watchImages(dialogBody);
+ dialog.showModal();dialog.scrollTop=0;close.focus();
+}
+close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.addEventListener('close',()=>{dialogBody.querySelectorAll('iframe').forEach(frame=>frame.remove());lastFocus?.focus();});
+document.addEventListener('click',e=>{const project=e.target.closest('[data-project]');const filter=e.target.closest('[data-open-filter]');if(project)showProject(project.dataset.project,project);else if(filter)openArchive(filter.dataset.openFilter);});
+const menu=qs('.menu-toggle'),nav=qs('.nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','메뉴 열기');}));
+function watchImages(root=document){root.querySelectorAll('img').forEach(img=>{if(img.dataset.watched)return;img.dataset.watched='1';const hide=()=>{img.style.display='none';};img.addEventListener('error',hide);if(img.complete&&img.naturalWidth===0)hide();});}
+watchImages();render();
